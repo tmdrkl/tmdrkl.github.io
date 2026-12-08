@@ -1,0 +1,17 @@
+# Standalone Worker for drkl.net/stories.html
+#
+#   npx wrangler kv namespace create STORIES
+#   npm run worker:deploy
+#
+# Replace the placeholder id below with the one the command prints.
+
+name = "drkl-stories"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "STORIES"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true
