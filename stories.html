@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>drkl.net — stories</title>
+<meta name="description" content="Short stories posted by visitors to drkl.net. Anyone can post one — no account needed.">
+<meta name="theme-color" content="#232a2e">
+<link rel="canonical" href="https://www.drkl.net/stories.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23232a2e'/%3E%3Cpath d='M60 8 28 55h19l-7 37 32-50H53z' fill='%23a7c080'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('drkl_theme');if(!['dark','light','gruvbox','gruvbox-light','catppuccin','catppuccin-latte'].includes(t)){t=(matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="theme-tokens.css?v=8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--page-bg,var(--bg));color:var(--text);
+  font:14px/1.6 "Adwaita Mono","JetBrains Mono","Iosevka",ui-monospace,Menlo,Consolas,monospace;
+  padding:24px;
+  padding-left:max(24px,env(safe-area-inset-left));
+  padding-right:max(24px,env(safe-area-inset-right));
+  padding-bottom:max(24px,env(safe-area-inset-bottom));
+  max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;
+}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+h1{font-size:18px;color:var(--green);font-weight:700;margin:0}
+h1 span{color:var(--muted);font-weight:400}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.back{margin-left:auto;font-size:13px}
+.theme-btn{
+  background:none;border:1px solid var(--border);border-radius:6px;cursor:pointer;
+  font:inherit;font-size:15px;line-height:1;color:var(--muted);padding:5px 9px;
+  transition:color .15s,background .15s,border-color .15s;
+}
+.theme-btn:hover{background:var(--panel2);color:var(--blue)}
+.theme-btn.switching{animation:spin .4s ease}
+@keyframes spin{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg)}}
+.lede{color:var(--muted);font-size:12px;margin:0 0 18px}
+.banner{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--yellow);
+}
+.composer{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:24px}
+.lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.opt{text-transform:none;letter-spacing:0;opacity:.8}
+.field{margin-bottom:12px}
+input,textarea{
+  width:100%;background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;
+  padding:9px 11px;font:inherit;font-size:13px;
+}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{
+  background:var(--green);color:var(--bg);border:0;border-radius:8px;
+  padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  transition:filter .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:progress}
+.status{font-size:12px;color:var(--muted)}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.status.warn{color:var(--yellow)}
+h2{font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.count{color:var(--muted);letter-spacing:0;text-transform:none}
+.linkbtn{
+  margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;
+  font:inherit;font-size:11px;letter-spacing:0;text-transform:none;padding:2px 4px;
+}
+.linkbtn:hover{color:var(--blue)}
+.linkbtn:disabled{opacity:.6;cursor:progress}
+.stories{display:flex;flex-direction:column;gap:10px}
+.story{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.story-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px}
+.avatar{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--green);text-transform:uppercase;
+}
+.who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.when{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
+.story-text{margin:0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px;border:1px dashed var(--border);border-radius:10px}
+footer{margin-top:26px;color:var(--muted);font-size:11px;text-align:center;line-height:1.7}
+@media (max-width:480px){
+  body{padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));font-size:13px}
+  h1{font-size:16px}
+  .composer{padding:12px}
+  .story{padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .theme-btn.switching{animation:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>drkl<span>.net</span> — stories</h1>
+  <a class="back" href="/">&larr; terminal</a>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light theme">☀️</button>
+</header>
+
+<p class="lede">Short stories from visitors. Anyone can post — no account needed. Keep it kind; everything here is public.</p>
+
+<div id="banner" class="banner" role="status" hidden></div>
+
+<section class="composer" aria-labelledby="composeTitle">
+  <h2 id="composeTitle">post a story</h2>
+  <form id="storyForm" novalidate>
+    <div class="field">
+      <label class="lbl" for="storyName">name <span class="opt">optional, shown publicly</span></label>
+      <input id="storyName" name="name" type="text" maxlength="24" autocomplete="nickname" placeholder="anonymous">
+    </div>
+    <div class="field">
+      <label class="lbl" for="storyText">story <span class="opt"><span id="counter">0</span> / 280</span></label>
+      <textarea id="storyText" name="text" rows="4" maxlength="280" required placeholder="tell us something…"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" id="postBtn" type="submit">post story</button>
+      <span class="status" id="formStatus" role="status"></span>
+    </div>
+  </form>
+</section>
+
+<section aria-labelledby="feedTitle">
+  <h2 id="feedTitle">feed <span class="count" id="feedCount"></span><button class="linkbtn" id="refreshBtn" type="button">↻ refresh</button></h2>
+  <div id="storyList" class="stories" aria-live="polite"></div>
+</section>
+
+<footer>stories are public and stored by this site. don't post anything private.<br><a href="/">back to terminal</a></footer>
+
+<script type="module" src="stories.js?v=1"></script>
+<script type="module" src="theme.js?v=11"></script>
+</body>
+</html>
