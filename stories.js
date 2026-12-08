@@ -7,7 +7,7 @@
    falls back to this browser's localStorage and says so in a banner.
    =========================== */
 
-const API = window.DRKL_STORIES_API || 'https://groq-chat.tomx13.workers.dev/stories';
+const API = window.DRKL_STORIES_API || 'https://drkl-stories.tomx13.workers.dev/stories';
 const MAX_TEXT = 280;
 const MAX_NAME = 24;
 const LOCAL_KEY = 'drkl_stories_local';

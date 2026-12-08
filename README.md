@@ -120,11 +120,13 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 
 - **Site** — push to `main`; GitHub Pages serves it at [drkl.net](https://www.drkl.net).
 - **Worker** — `cd ../groq-chat/web && npx wrangler deploy`.
-- **Stories Worker** — self-contained in this repo:
+- **Stories Worker** — self-contained in this repo and deployed at
+  **https://drkl-stories.tomx13.workers.dev** (KV namespace `STORIES` in
+  `wrangler.toml`). `stories.html` points at it by default.
   1. `npm install`
-  2. `npx wrangler kv namespace create STORIES` and paste the printed id into `wrangler.toml`
+  2. `npx wrangler kv namespace create STORIES` and put the printed id in `wrangler.toml` (only for a new namespace)
   3. `npm run worker:deploy` (or `npm run worker:dev` for `http://127.0.0.1:8788`)
-  4. point the page at it by setting `window.DRKL_STORIES_API = 'https://drkl-stories.<subdomain>.workers.dev/stories'` before `stories.js` loads — the default is the chat Worker's `/stories` route
+  4. to use a different backend, set `window.DRKL_STORIES_API` before `stories.js` loads
 
   `npm test` runs the Worker route and entry tests with Node's built-in test runner; `npm run worker:check` does a Wrangler dry-run build.
 
