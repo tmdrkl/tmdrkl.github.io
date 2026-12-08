@@ -3,15 +3,13 @@
 #   npx wrangler kv namespace create STORIES
 #   npm run worker:deploy
 #
-# Replace the placeholder id below with the one the command prints.
-
 name = "drkl-stories"
 main = "worker/index.js"
 compatibility_date = "2025-01-01"
 
 [[kv_namespaces]]
 binding = "STORIES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "e900a2cd18c3499aa70e344375483cc1"
 
 [observability]
 enabled = true
