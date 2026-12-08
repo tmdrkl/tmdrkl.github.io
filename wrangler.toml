@@ -1,9 +1,13 @@
 # Standalone Worker for drkl.net/stories.html
 #
 #   npx wrangler kv namespace create STORIES
-#   npm run worker:deploy
+#   npm run worker:dev       # site + feed on http://127.0.0.1:8788
+#   npm run worker:deploy    # publish the feed
 #
-# Replace the placeholder id below with the one the command prints.
+# Replace the placeholder id below with the one the create command prints.
+# The static files are attached as assets so `npm run worker:dev` serves
+# stories.html and /stories from one origin; GitHub Pages stays the canonical
+# site.
 
 name = "drkl-stories"
 main = "worker/index.js"
@@ -12,6 +16,14 @@ compatibility_date = "2025-01-01"
 [[kv_namespaces]]
 binding = "STORIES"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/stories", "/health"]
+# serve .html files as-is: the default extension-dropping rewrite would send
+# /stories.html to /stories, which is the JSON feed
+html_handling = "none"
 
 [observability]
 enabled = true

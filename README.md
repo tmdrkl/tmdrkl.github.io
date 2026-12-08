@@ -123,8 +123,9 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 - **Stories Worker** — self-contained in this repo:
   1. `npm install`
   2. `npx wrangler kv namespace create STORIES` and paste the printed id into `wrangler.toml`
-  3. `npm run worker:deploy` (or `npm run worker:dev` for `http://127.0.0.1:8788`)
-  4. point the page at it by setting `window.DRKL_STORIES_API = 'https://drkl-stories.<subdomain>.workers.dev/stories'` before `stories.js` loads — the default is the chat Worker's `/stories` route
+  3. `npm run worker:dev` to try it locally — it serves the whole site *and* `/stories` from one origin at `http://127.0.0.1:8788`, so `stories.html` posts to a real KV-backed feed with no CORS
+  4. `npm run worker:deploy` to publish — the static files are attached as Worker assets, so this also uploads a Cloudflare copy of the site; GitHub Pages stays the canonical one
+  5. on any host other than drkl.net the page posts to a relative `/stories`, so a Worker that also serves the static files needs no config; on drkl.net it uses the chat Worker's `/stories` route — override either with `window.DRKL_STORIES_API` before `stories.js` loads
 
   `npm test` runs the Worker route and entry tests with Node's built-in test runner; `npm run worker:check` does a Wrangler dry-run build.
 

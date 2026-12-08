@@ -7,7 +7,16 @@
    falls back to this browser's localStorage and says so in a banner.
    =========================== */
 
-const API = window.DRKL_STORIES_API || 'https://groq-chat.tomx13.workers.dev/stories';
+const PROD_API = 'https://groq-chat.tomx13.workers.dev/stories';
+
+// On drkl.net the feed lives on the chat Worker. Everywhere else (the local
+// `npm run worker:dev` server, which serves this page and /stories from the
+// same origin) use a relative path so posts share one origin and no CORS.
+function defaultApi() {
+  return /(^|\.)drkl\.net$/.test(location.hostname) ? PROD_API : '/stories';
+}
+
+const API = window.DRKL_STORIES_API || defaultApi();
 const MAX_TEXT = 280;
 const MAX_NAME = 24;
 const LOCAL_KEY = 'drkl_stories_local';

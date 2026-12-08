@@ -147,6 +147,29 @@ test('entry serves /stories and / and 404s unknown routes', async () => {
   assert.deepEqual(await health.json(), { ok: true, kv: true });
 });
 
+test('entry serves the site root from assets when they are bound', async () => {
+  const env = makeEnv();
+  const seen = [];
+  env.ASSETS = {
+    async fetch(request) {
+      const { pathname } = new URL(request.url);
+      seen.push(pathname);
+      if (pathname === '/index.html') {
+        return new Response('<html>site</html>', { headers: { 'Content-Type': 'text/html' } });
+      }
+      return new Response('missing', { status: 404 });
+    },
+  };
+
+  const root = await worker.fetch(new Request('https://stories.test/'), env);
+  assert.equal(root.status, 200);
+  assert.equal(root.headers.get('Content-Type'), 'text/html');
+
+  const feed = await worker.fetch(new Request('https://stories.test/stories'), env);
+  assert.equal(feed.status, 200);
+  assert.deepEqual(seen, ['/index.html'], 'the feed must not fall through to assets');
+});
+
 test('entry answers CORS preflight', async () => {
   const env = makeEnv();
   const res = await worker.fetch(

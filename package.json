@@ -5,7 +5,7 @@
   "description": "drkl.net static site and the stories Worker",
   "scripts": {
     "test": "node --test worker/*.test.mjs",
-    "worker:dev": "wrangler dev --port 8788",
+    "worker:dev": "wrangler dev --port ${PORT:-8788} --ip 0.0.0.0 --live-reload",
     "worker:deploy": "wrangler deploy",
     "worker:check": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
   },

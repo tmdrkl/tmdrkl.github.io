@@ -3,17 +3,19 @@
 
    Standalone Worker for the public stories feed. Deploy it on its own:
 
-     npx wrangler kv namespace create STORIES   # once, paste the id below
+     npx wrangler kv namespace create STORIES   # once, paste the id in wrangler.toml
+     npm run worker:dev                         # site + feed on :8788
      npm run worker:deploy
 
-   or run it locally on http://127.0.0.1:8788 and point the page at it with
-   `window.DRKL_STORIES_API = 'http://127.0.0.1:8788/stories'`.
+   The static files are attached as assets (see wrangler.toml), so the dev
+   server serves stories.html and /stories from one origin. Without an assets
+   binding the Worker is API-only and `/` answers like `/stories`.
 
    Routes:
      GET  /stories  -> { stories: [...] }   newest first
      POST /stories  -> { story }            { name?, text }
      GET  /health   -> { ok, kv }
-   `/` is treated as `/stories` so the bare worker URL works too.
+     *              -> static asset, else JSON 404
 
    CORS: the feed is public and writes are rate limited per IP, so any origin
    may read and post.
@@ -29,12 +31,22 @@ export default {
 
     const path = normalizePath(new URL(request.url).pathname);
 
-    if (path === '/stories' || path === '/') {
+    if (path === '/stories') {
       return withCors(await handleStories(request, env));
     }
 
     if (path === '/health') {
       return withCors(json({ ok: true, kv: Boolean(env && env.STORIES) }, 200));
+    }
+
+    const assets = env && env.ASSETS;
+    if (assets) {
+      const asset = await assets.fetch(
+        path === '/' ? new Request(new URL('/index.html', request.url), request) : request,
+      );
+      if (asset.status !== 404) return asset;
+    } else if (path === '/') {
+      return withCors(await handleStories(request, env));
     }
 
     return withCors(json({ error: 'not found' }, 404));
