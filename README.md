@@ -17,7 +17,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 - **Direct message** — type `contact` (or use the header button) to send me a private message from the page; it arrives in Telegram and needs no account. 5 messages per IP per 24h.
 - **Blog** — bilingual posts (EN + ID), `blog` to list, `read <n|name>` to read
 - **Tic-tac-toe** — `tictactoe` / `ttt` vs AI, clickable board, persistent score
-- **Dashboard** — `dashboard` opens the visual stats dashboard (`stats.html`)
+- **Stories** — `stories.html` is a public feed where any visitor can post a short story (no account); posts are shared through the Worker and fall back to this browser when the feed is unreachable
 - **Themes** — Everforest Dark/Light, Gruvbox Dark/Light, and Catppuccin Mocha/Latte; the selection is saved in this browser and can be changed with the header picker or `theme <name>`
 - **Tab autocomplete** — command and path completion with suggestion popup
 - **History** — command history persists across sessions (`localStorage`, last 200)
@@ -105,6 +105,12 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 | `theme-tokens.css` | Shared Everforest theme tokens (terminal + dashboard) |
 | `theme.js` | Theme read/write, toggle button, rain-burst effect |
 | `stats.html` | Usage dashboard (owner) |
+| `stories.html` / `stories.js` | Public visitor stories feed |
+| `worker/stories.js` | Stories route for `/stories` (KV-backed, no Worker-specific imports) |
+| `worker/index.js` | Standalone Worker entry that serves `/stories` with CORS |
+| `worker/stories.test.mjs` | Tests for the route and the entry (`npm test`) |
+| `wrangler.toml` | Wrangler config for the standalone stories Worker and its `STORIES` KV binding |
+| `package.json` | Scripts for testing, running and deploying the Worker |
 | `404.html` | Custom not-found page |
 | `CNAME` | Custom domain for GitHub Pages |
 | `robots.txt` / `sitemap.xml` | SEO / crawling |
@@ -114,6 +120,13 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 
 - **Site** — push to `main`; GitHub Pages serves it at [drkl.net](https://www.drkl.net).
 - **Worker** — `cd ../groq-chat/web && npx wrangler deploy`.
+- **Stories Worker** — self-contained in this repo:
+  1. `npm install`
+  2. `npx wrangler kv namespace create STORIES` and paste the printed id into `wrangler.toml`
+  3. `npm run worker:deploy` (or `npm run worker:dev` for `http://127.0.0.1:8788`)
+  4. point the page at it by setting `window.DRKL_STORIES_API = 'https://drkl-stories.<subdomain>.workers.dev/stories'` before `stories.js` loads — the default is the chat Worker's `/stories` route
+
+  `npm test` runs the Worker route and entry tests with Node's built-in test runner; `npm run worker:check` does a Wrangler dry-run build.
 
 ## Stack
 

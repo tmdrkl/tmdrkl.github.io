@@ -1,0 +1,15 @@
+{
+  "name": "drkl-net",
+  "private": true,
+  "type": "module",
+  "description": "drkl.net static site and the stories Worker",
+  "scripts": {
+    "test": "node --test worker/*.test.mjs",
+    "worker:dev": "wrangler dev --port 8788",
+    "worker:deploy": "wrangler deploy",
+    "worker:check": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
