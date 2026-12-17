@@ -18,7 +18,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 - **Blog** — bilingual posts (EN + ID), `blog` to list, `read <n|name>` to read
 - **Tic-tac-toe** — `tictactoe` / `ttt` vs AI, clickable board, persistent score
 - **Stories** — `stories.html` is a public feed where any visitor can post a short story (no account); posts are shared through the Worker and fall back to this browser when the feed is unreachable
-- **Themes** — Everforest Dark/Light, Gruvbox Dark/Light, and Catppuccin Mocha/Latte; the selection is saved in this browser and can be changed with the header picker or `theme <name>`
+- **Themes** — Tokyo Night (default), Everforest Dark/Light, Gruvbox Dark/Light, and Catppuccin Mocha/Latte; the selection is saved in this browser and can be changed with the header picker or `theme <name>`
 - **Tab autocomplete** — command and path completion with suggestion popup
 - **History** — command history persists across sessions (`localStorage`, last 200)
 - **Username** — per-visitor name (`username <name>`, saved in this browser)
@@ -54,7 +54,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 | `sudo` | Run as root (Linux-like) — `[sudo] password for you:` replaces the shell prompt, masked input, 3 tries, cached 15 min. `sudo <cmd>`, `sudo -i`/`-s` shell, `sudo -v` validate, `sudo -l` list, `sudo -u user`, `sudo -n`, `sudo -k` drops credentials + locks dashboard |
 | `su` | Switch user — `su [-] [root]` (password required, `Password:` prompt) |
 | `logout` | Leave root + lock dashboard, or exit the terminal |
-| `theme` | Switch theme: `dark`, `light`, `gruvbox`, `gruvbox-light`, `catppuccin`, or `catppuccin-latte` |
+| `theme` | Switch theme: `tokyo-night`, `dark`, `light`, `gruvbox`, `gruvbox-light`, `catppuccin`, or `catppuccin-latte` |
 | `tictactoe` | Play tic-tac-toe vs AI (`tictactoe 1-9`, `new`, `score`, `quit`) |
 | `ttt` | Alias of `tictactoe` |
 | `exit` | Leave root + lock dashboard, or exit the terminal |
@@ -102,7 +102,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 | `index.html` | Terminal page markup |
 | `index.js` | Virtual filesystem, commands, chat mode, editor, games |
 | `style.css` | Terminal styles |
-| `theme-tokens.css` | Shared Everforest theme tokens (terminal + dashboard) |
+| `theme-tokens.css` | Shared theme tokens (terminal + dashboard) |
 | `theme.js` | Theme read/write, toggle button, rain-burst effect |
 | `stats.html` | Usage dashboard (owner) |
 | `stories.html` / `stories.js` | Public visitor stories feed |
@@ -133,7 +133,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 ## Stack
 
 - Vanilla HTML/CSS/JS (no frameworks)
-- Everforest color theme (dark/light)
+- Tokyo Night (default) plus Everforest, Gruvbox, and Catppuccin color themes
 - Groq API for AI responses via Cloudflare Worker
 - Telegram Bot API for contact delivery (bot token stays server-side)
 - Cloudflare Durable Objects for chat and contact rate limiting

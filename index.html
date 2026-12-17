@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="tokyo-night">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>drkl.net — terminal + AI chat</title>
   <link rel="canonical" href="https://www.drkl.net/">
   <meta name="description" content="drkl.net — interactive web terminal with built-in AI chat. Terminal, blog, and AI bot on a single page.">
-  <meta name="theme-color" content="#232a2e">
+  <meta name="theme-color" content="#1a1b26">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23232a2e'/%3E%3Cpath d='M60 8 28 55h19l-7 37 32-50H53z' fill='%23a7c080'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="theme-tokens.css?v=8">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme-tokens.css?v=9">
+  <link rel="stylesheet" href="style.css?v=34">
   <script>
     (function () {
       try {
         var t = localStorage.getItem('drkl_theme');
-        if (!['dark', 'light', 'gruvbox', 'gruvbox-light', 'catppuccin', 'catppuccin-latte'].includes(t)) {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (!['dark', 'light', 'gruvbox', 'gruvbox-light', 'catppuccin', 'catppuccin-latte', 'tokyo-night'].includes(t)) {
+          t = 'tokyo-night';
         }
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'tokyo-night');
       }
     })();
   </script>
@@ -63,6 +63,7 @@
   <header class="site">
     <div class="brand">drkl<span class="dim">.net</span></div>
     <nav aria-label="Site controls">
+      <a href="stories.html">stories</a>
       <button class="chat-cta" id="chatCta" type="button">ai chat</button>
       <button class="chat-cta contact-cta" id="contactCta" type="button">contact</button>
       <div class="theme-picker">
@@ -76,6 +77,7 @@
           <button type="button" class="theme-choice" data-theme-choice="gruvbox-light"><span class="theme-swatch"></span>Gruvbox Light</button>
           <button type="button" class="theme-choice" data-theme-choice="catppuccin"><span class="theme-swatch"></span>Mocha</button>
           <button type="button" class="theme-choice" data-theme-choice="catppuccin-latte"><span class="theme-swatch"></span>Latte</button>
+          <button type="button" class="theme-choice" data-theme-choice="tokyo-night"><span class="theme-swatch"></span>Tokyo Night</button>
         </div>
       </div>
     </nav>
@@ -108,8 +110,6 @@
     <span class="sep">|</span>
     <a href="https://discord.com/users/1324026778104107070" target="_blank" rel="noopener">discord</a>
     <span class="sep">|</span>
-    <a href="stories.html">stories</a>
-    <span class="sep">|</span>
     <a href="mailto:to@drkl.net">email</a>
   </footer>
 
@@ -122,6 +122,6 @@
   </div>
 </div>
 
-<script type="module" src="index.js?v=42"></script>
+<script type="module" src="index.js?v=43"></script>
 </body>
 </html>
