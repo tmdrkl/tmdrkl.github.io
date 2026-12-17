@@ -147,6 +147,28 @@
   --page-bg: var(--bg);
 }
 
+/* Tokyo Night */
+[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --panel: #24283b;
+  --panel2: #292e42;
+  --border: #414868;
+  --text: #c0caf5;
+  --muted: #9aa5ce;
+  --blue: #7aa2f7;
+  --green: #9ece6a;
+  --yellow: #e0af68;
+  --red: #f7768e;
+  --cyan: #7dcfff;
+  --orange: #ff9e64;
+  --purple: #bb9af7;
+  --selection: #33467c;
+  --term-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.45);
+  --code-bg: #292e42;
+  --page-bg: var(--bg);
+}
+
 /* Fallback if data-theme never gets applied (e.g. scripts blocked) */
 :root {
   color-scheme: dark;

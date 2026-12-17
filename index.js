@@ -1,4 +1,4 @@
-import { THEMES, getTheme, setTheme, themeRainBurst } from './theme.js?v=11';
+import { THEMES, getTheme, setTheme, themeRainBurst } from './theme.js?v=12';
 
 // ── DOM ──────────────────────────────────────────────
 const log       = document.getElementById('log');
@@ -1447,7 +1447,7 @@ const HELP = {
   sudo:     'run as root — sudo [-hVknv] [-p prompt] [-u user] [-i|-s] [command]',
   su:       'switch user — su [-] [root] (password required)',
   logout:   'leave fake root, or exit the terminal',
-  theme:    'switch theme (dark|light)',
+  theme:    'switch theme (e.g. tokyo-night)',
   tictactoe:'play tic-tac-toe vs AI (tictactoe 1-9)',
   ttt:      'alias of tictactoe',
   exit:     'leave fake root, or exit the terminal',

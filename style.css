@@ -244,6 +244,7 @@ pre.boot-logo {
 .theme-choice[data-theme-choice="gruvbox-light"] { --swatch-bg: #fbf1c7; --swatch-fg: #79740e; }
 .theme-choice[data-theme-choice="catppuccin"] { --swatch-bg: #1e1e2e; --swatch-fg: #cba6f7; }
 .theme-choice[data-theme-choice="catppuccin-latte"] { --swatch-bg: #eff1f5; --swatch-fg: #8839ef; }
+.theme-choice[data-theme-choice="tokyo-night"] { --swatch-bg: #1a1b26; --swatch-fg: #7aa2f7; }
 @keyframes themeMenuIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes themeSpin {
   0% { transform: rotate(0deg) scale(1); }

@@ -1,17 +1,19 @@
-export const THEMES = ['dark', 'light', 'gruvbox', 'gruvbox-light', 'catppuccin', 'catppuccin-latte'];
+export const DEFAULT_THEME = 'tokyo-night';
+export const THEMES = ['dark', 'light', 'gruvbox', 'gruvbox-light', 'catppuccin', 'catppuccin-latte', 'tokyo-night'];
 export const THEME_META = {
   dark: '#232a2e', light: '#f4f0d9', gruvbox: '#282828', 'gruvbox-light': '#fbf1c7',
-  catppuccin: '#1e1e2e', 'catppuccin-latte': '#eff1f5'
+  catppuccin: '#1e1e2e', 'catppuccin-latte': '#eff1f5', 'tokyo-night': '#1a1b26'
 };
 const THEME_LABELS = {
   dark: 'Everforest', light: 'Everforest Light', gruvbox: 'Gruvbox',
-  'gruvbox-light': 'Gruvbox Light', catppuccin: 'Mocha', 'catppuccin-latte': 'Latte'
+  'gruvbox-light': 'Gruvbox Light', catppuccin: 'Mocha', 'catppuccin-latte': 'Latte',
+  'tokyo-night': 'Tokyo Night'
 };
 
 export function getTheme() {
   const v = localStorage.getItem('drkl_theme');
   if (THEMES.includes(v)) return v;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return DEFAULT_THEME;
 }
 
 export function setTheme(t) {
@@ -33,7 +35,7 @@ export function setTheme(t) {
     choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === t));
   });
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = THEME_META[t] || '#232a2e';
+  if (meta) meta.content = THEME_META[t] || THEME_META[DEFAULT_THEME];
 }
 
 export function cycleTheme() {
@@ -63,7 +65,7 @@ export function themeRainBurst(theme) {
     const n = parseInt(value, 16);
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
   };
-  const bg = toRgba(bgColor || THEME_META.dark, 0.12);
+  const bg = toRgba(bgColor || THEME_META[DEFAULT_THEME], 0.12);
   const fg = toRgba(fgColor || '#a7c080', 0.85);
   const t0 = performance.now();
   (function frame() {
