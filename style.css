@@ -74,13 +74,20 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2px;
+  gap: 16px;
 }
-header.site { margin-bottom: 14px; }
+header.site { margin-bottom: 16px; flex-wrap: wrap; }
 footer.site { margin-top: 14px; justify-content: center; gap: 18px; }
 .site .brand { color: var(--text); font-weight: 700; font-size: 15px; }
 .site .brand .dim { color: var(--muted); font-weight: 400; }
-.site nav { display: flex; gap: 16px; align-items: center; }
+.site nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
 .site nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
 .site nav a:hover { color: var(--blue); }
 footer.site a { color: var(--muted); font-size: 13px; text-decoration: none; }
@@ -90,12 +97,14 @@ footer.site a:hover { color: var(--blue); }
 /* Header shortcut into AI chat — the feature people would otherwise have to
    discover by typing. */
 .chat-cta {
-  font: inherit; font-size: 12px; letter-spacing: .04em;
+  font: inherit; font-size: 12px; letter-spacing: .04em; line-height: 1;
+  min-height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
   background: color-mix(in srgb, var(--green) 12%, transparent);
   color: var(--green);
   border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
   border-radius: 999px;
-  padding: 4px 12px 5px;
+  padding: 0 12px;
   cursor: pointer;
   transition: background .15s, border-color .15s, color .15s;
 }
@@ -117,6 +126,28 @@ footer.site a:hover { color: var(--blue); }
   border-color: var(--blue);
   color: var(--blue);
 }
+
+/* Icon-only header links (e.g. stories) — same pill geometry as the rest. */
+.site nav a.icon-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.site nav a.icon-btn:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  text-decoration: none;
+}
+.site nav a.icon-btn svg { display: block; }
 
 /* --- Landing screen: wordmark + quick actions --- */
 pre.boot-logo {
@@ -191,14 +222,17 @@ pre.boot-logo {
 .theme-picker-toggle {
   font: inherit;
   font-size: 12px;
+  line-height: 1;
+  min-height: 30px;
   color: var(--muted);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: 0 11px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   transition: color .15s, border-color .15s, background .15s;
 }
@@ -622,11 +656,17 @@ pre.fastfetch .ascii-line-11 { color: color-mix(in srgb, var(--yellow) 100%,   v
     gap: 0 10px;
     flex-wrap: wrap;
   }
-  header.site nav { gap: 6px; }
+  header.site { gap: 8px; }
+  header.site nav { gap: 5px; }
   .site .brand { font-size: 14px; }
   .site nav a { font-size: 12px; padding: 3px 0; }
   footer.site a { font-size: 12px; padding: 6px 0; }
   .theme-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .chat-cta, .theme-picker-toggle { min-height: 32px; font-size: 12px; }
+  .chat-cta { padding: 0 10px; }
+  .site nav a.icon-btn { width: 32px; height: 32px; padding: 0; }
+  .theme-picker-toggle { width: 32px; padding: 0; }
+  .theme-picker-toggle #themePickerLabel { display: none; }
   .term { flex: 1; min-height: 0; }
   #screen {
     flex: 1 1 auto;
@@ -650,7 +690,6 @@ pre.fastfetch .ascii-line-11 { color: color-mix(in srgb, var(--yellow) 100%,   v
   .quick-actions { gap: 4px 6px; margin: 8px 0 2px; }
   .qa { font-size: 13px; padding: 7px 8px; }
   .qa-primary { font-size: 14px; padding: 8px 14px; }
-  .chat-cta { font-size: 12px; padding: 4px 10px; min-height: 28px; }
   #cmdInput { font-size: 14px; padding: 5px 0; }
   #inputline { padding: 0; gap: 6px; font-size: 14px; }
   #inputline .prompt { max-width: 38vw; font-size: 14px; }
