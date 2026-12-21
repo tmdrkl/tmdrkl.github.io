@@ -30,7 +30,7 @@ A terminal-style landing page with a built-in AI chatbot and a private contact f
 |---------|-------------|
 | `help` | List available commands (`help <cmd>` for one) |
 | `about` | A bit about me |
-| `contact` | Send me a private message (`contact <message>` to skip the first prompt) |
+| `contact` | Send me a private message (`contact <message>` to skip the first prompt; type `cancel` or `contact cancel` to abort) |
 | `links` | Contact info (GitHub, Telegram, Discord, email) |
 | `fastfetch` | System info in fastfetch style |
 | `fetch` | System info with geo/IP (via Cloudflare edge) |

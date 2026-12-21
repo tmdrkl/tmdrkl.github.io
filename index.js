@@ -1423,7 +1423,7 @@ async function sendChatMessage(text, isRetry = false) {
 const HELP = {
   help:     'list available commands',
   about:    'a bit about me',
-  contact:  'message me directly — nothing is posted publicly',
+  contact:  'message me directly — nothing is posted publicly (contact cancel to abort)',
   links:    'contacts & github',
   fastfetch:'system info in fastfetch style',
   fetch:    'system info with geo/IP (via Cloudflare edge)',
@@ -1475,7 +1475,7 @@ function contactPromptText() {
 function startContactReplyStep() {
   contactStep = 'reply';
   contactPromptText();
-  input.placeholder = 'email or handle so I can answer — optional, Enter to skip';
+  input.placeholder = 'email or handle so I can answer — optional, Enter to skip, cancel to abort';
   titleText.textContent = 'contact — where can I reply?';
   print(`<span class="muted">Message ready (${contactMessage.length}/${CONTACT_MAX_CHARS} chars). Leave a way for me to answer, or press Enter to send without one.</span>`);
 }
@@ -1484,9 +1484,9 @@ function enterContactMode() {
   contactStep = 'message';
   contactMessage = '';
   contactPromptText();
-  input.placeholder = 'your message — Enter to continue, Esc to cancel';
+  input.placeholder = 'your message — Enter to continue, cancel to abort';
   titleText.textContent = 'contact — message me directly';
-  print('<div class="chat-welcome"><div class="chat-welcome-title">Message me</div><div class="muted">Nothing is posted publicly — it goes straight to me. Press Esc to cancel.</div></div>');
+  print('<div class="chat-welcome"><div class="chat-welcome-title">Message me</div><div class="muted">Nothing is posted publicly — it goes straight to me. Press Esc or type <span class="ok">cancel</span> to abort.</div></div>');
 }
 
 function endContactMode() {
@@ -1715,6 +1715,18 @@ const commands = {
   about()  { print('Tomi — likes everything new and fun.'); },
 
   contact(args) {
+    if (args[0] && args[0].toLowerCase() === 'cancel') {
+      if (contactStep) {
+        if (contactBusy) {
+          print('<span class="muted">contact: message is still sending…</span>');
+          return;
+        }
+        cancelContactMode();
+      } else {
+        print('<span class="muted">contact: nothing to cancel.</span>');
+      }
+      return;
+    }
     if (Date.now() - contactSentAt < CONTACT_MIN_GAP_MS) {
       print('<span class="muted">Just sent a message — give it a moment before sending another.</span>');
       return;
@@ -2385,6 +2397,12 @@ input.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (contactBusy) return;
     const text = input.value.trim();
+    const textLower = text.toLowerCase();
+    if (textLower === 'cancel' || textLower === '/cancel' || textLower === 'contact cancel') {
+      input.value = '';
+      cancelContactMode();
+      return;
+    }
     if (contactStep === 'message') {
       if (!text) { print('contact: write a message first', 'err'); return; }
       if (text.length > CONTACT_MAX_CHARS) {
